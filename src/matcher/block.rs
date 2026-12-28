@@ -70,7 +70,7 @@ const BOTTOM_LEFT: [char; 5] = ['╰', '└', '┗', '╚', '╘'];
 /// Bottom-row right corners.
 const BOTTOM_RIGHT: [char; 5] = ['╯', '┘', '┛', '╝', '╛'];
 /// Vertical bar glyphs (rounded/light `│`, heavy `┃`, double `║`, dashed `╎`).
-const BARS: [char; 4] = ['│', '┃', '║', '╎'];
+pub(crate) const BARS: [char; 4] = ['│', '┃', '║', '╎'];
 /// Horizontal rule glyphs (light `─`, heavy `━`, double `═`, dashed `╌`).
 const H_RULES: [char; 4] = ['─', '━', '═', '╌'];
 /// Filler glyphs used inside rule rows (pi pads frames with `·`).
