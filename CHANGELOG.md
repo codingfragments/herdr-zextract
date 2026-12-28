@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-11-24
+
+### Added
+
+- **Multi-line URL re-joining.** A long URL that the terminal
+  soft-wrapped across two or more lines used to match only its first
+  fragment (the scheme-less continuation was dropped). The `url`
+  extractor now folds the continuation lines back into one match.
+  Continuation lines may be indented with spaces or tabs, arbitrarily
+  deep (indented / fenced-block content), or wrapped inside a
+  box-framed block (leading frame bar plus padding is stripped).
+  Joining is deliberately conservative: the match must reach
+  end-of-line with no trailing punctuation trimmed, and the next
+  line must start a URL-character run containing a structural
+  character (`/ . _ ~ = & ? # % + @`) — prose (`Also see the FAQ`)
+  is never glued onto a URL. Bare-word or digits-only continuations
+  don't join (precision over recall).
+
+### Fixed
+
+- Box-frame bars (`│ ┃ ║ ╎`) are no longer absorbed into the raw text
+  of single-line URL matches flush against a frame edge
+  (`│https://example.com/x/│` → `https://example.com/x/`).
+
 ## [0.8.0] - 2026-11-21
 
 ### Changed
